@@ -1,0 +1,19 @@
+class Solution {
+    public boolean isGoodArray(int[] nums) {
+        int g = 0;
+        for (int x : nums) {
+            g = gcd(g, x);
+            if (g == 1) return true;
+        }
+        return false;
+    }
+
+    private int gcd(int a, int b) {
+        while (b != 0) {
+            int t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
+}

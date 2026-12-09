@@ -1,0 +1,36 @@
+class Solution {
+    public long maximumSum(int[] nums, int m, int l, int r) {
+        int n = nums.length;
+        long NEG = Long.MIN_VALUE / 4;
+        long[] pre = new long[n + 1];
+        for (int i = 0; i < n; i++) pre[i + 1] = pre[i] + nums[i];
+
+        m = Math.min(m, n / l);
+        long[] prevA = new long[n + 1];
+        long[] curB = new long[n + 1];
+        int[] dq = new int[n + 1];
+
+        for (int j = 1; j <= m; j++) {
+            curB = new long[n + 1];
+            curB[0] = NEG;
+            int head = 0, tail = 0;
+
+            for (int i = 1; i <= n; i++) {
+                int t = i - l;
+                if (t >= 0) {
+                    long v = prevA[t] - pre[t];
+                    while (tail > head && prevA[dq[tail - 1]] - pre[dq[tail - 1]] <= v) tail--;
+                    dq[tail++] = t;
+                }
+                while (tail > head && dq[head] < i - r) head++;
+
+                long best = curB[i - 1];
+                if (tail > head) best = Math.max(best, pre[i] + prevA[dq[head]] - pre[dq[head]]);
+                curB[i] = best;
+            }
+
+            for (int i = 0; i <= n; i++) prevA[i] = Math.max(0, curB[i]);
+        }
+        return curB[n];
+    }
+}
